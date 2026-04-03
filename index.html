@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Imane</title>
+    <style>
+        :root { --neon-pink: #ff0055; --bg-dark: #000000; --paper: #fdfcf0; }
+        body { margin: 0; background: var(--bg-dark); height: 100vh; overflow: hidden; display: flex; justify-content: center; align-items: center; font-family: 'Segoe UI', Tahoma, sans-serif; color: white; }
+
+        .cake-factory { position: relative; display: flex; flex-direction: column; align-items: center; animation: cakeFloat 3s infinite ease-in-out; }
+        .cake-layer { height: 50px; background: linear-gradient(135deg, #ffdbe9, #ffccd5); border-radius: 50% / 20px; margin: -15px auto; opacity: 0; transform: translateY(-500px); }
+        .layer-bottom { width: 250px; animation: drop 0.9s 0.5s forwards; }
+        .layer-middle { width: 200px; animation: drop 0.9s 1s forwards; }
+        .layer-top { width: 150px; border-radius: 50% 50% 20px 20px; animation: drop 0.9s 1.5s forwards; }
+        @keyframes drop { to { opacity: 1; transform: translateY(0); } }
+
+        .cream { width: 150px; height: 20px; background: white; border-radius: 20px; position: absolute; top: 15px; opacity: 0; z-index: 2; animation: slideDown 1s 2.5s forwards; }
+        .drip { width: 15px; background: white; border-radius: 0 0 20px 20px; position: absolute; }
+        .drip-1 { left: 15px; height: 30px; } .drip-2 { left: 65px; height: 45px; } .drip-3 { right: 20px; height: 25px; }
+        @keyframes slideDown { to { opacity: 1; transform: translateY(15px); } }
+
+        .candle { width: 12px; height: 40px; background: linear-gradient(to right, #ff4d6d, #ffccd5); position: relative; top: 25px; opacity: 0; animation: fadeIn 0.8s 3.2s forwards; }
+        .flame { width: 16px; height: 26px; background: #ffd600; border-radius: 50%; position: absolute; top: -24px; left: -2px; box-shadow: 0 0 20px #ffd600; animation: flicker 0.6s infinite alternate; }
+        @keyframes flicker { to { transform: scale(1.1); opacity: 0.8; } }
+
+        .text-display { text-align: center; margin-top: 50px; }
+        .neon-text { opacity: 0; animation: neonFlash 1s forwards; }
+        .title { font-size: 22px; color: #fff; animation-delay: 4s; }
+        .name { font-size: 60px; color: var(--neon-pink); text-shadow: 0 0 20px var(--neon-pink); animation-delay: 4.8s; font-family: 'Brush Script MT', cursive; }
+        @keyframes neonFlash { 0% { filter: blur(10px); opacity: 0; } 100% { filter: blur(0); opacity: 1; } }
+
+        #letter-icon { position: absolute; right: 30px; bottom: 30px; font-size: 50px; cursor: pointer; opacity: 0; animation: fadeIn 1s 6s forwards; transition: 0.3s; z-index: 10; }
+        .hidden { display: none !important; }
+
+        #letter-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; display: flex; justify-content: center; align-items: center; visibility: hidden; opacity: 0; transition: 0.5s; }
+        #letter-modal.active { visibility: visible; opacity: 1; }
+        .letter-content { background: var(--paper); width: 85%; max-width: 500px; padding: 30px; border-radius: 15px; text-align: right; direction: rtl; box-shadow: 0 0 40px var(--neon-pink); color: #333; }
+        #typewriter { font-size: 1.1rem; min-height: 150px; white-space: pre-line; }
+
+        .close-btn { margin-top: 20px; background: var(--neon-pink); color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; }
+
+        #gift-box { position: absolute; right: 30px; bottom: 30px; font-size: 70px; cursor: pointer; animation: wobble 1s infinite; z-index: 10; }
+        @keyframes wobble { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+
+        #second-scene { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #000; z-index: 2000; }
+        #magic-heart { font-size: 120px; cursor: pointer; transition: 0.2s; }
+        #love-word { font-size: 3rem; font-weight: bold; margin-bottom: 30px; text-align: center; min-height: 80px; }
+        .kanbghiik { animation: growFull 2.5s forwards; font-size: 2rem; color: #ff0055; text-shadow: 0 0 30px #ff0055; }
+        @keyframes growFull { 0% { transform: scale(1); } 100% { transform: scale(4); opacity: 0; } }
+
+        #final-book { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: flex; justify-content: center; align-items: center; z-index: 3000; }
+        .book-cover { background: #4a0404; padding: 50px; border: 4px solid gold; border-radius: 10px 40px 40px 10px; text-align: center; color: gold; box-shadow: 0 0 50px rgba(0,0,0,1); }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes cakeFloat { 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body>
+
+<div id="first-scene">
+    <div class="cake-factory">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="cream">
+            <div class="drip drip-1"></div>
+            <div class="drip drip-2"></div>
+            <div class="drip drip-3"></div>
+        </div>
+        <div class="cake-layer layer-top"></div>
+        <div class="cake-layer layer-middle"></div>
+        <div class="cake-layer layer-bottom"></div>
+    </div>
+    <div class="text-display">
+        <h1 class="neon-text title">Happy Birthday</h1>
+        <h2 class="neon-text name">IMANE</h2>
+    </div>
+    <div id="letter-icon">✉️</div>
+    <div id="gift-box" class="hidden">🎁</div>
+</div>
+
+<div id="letter-modal">
+    <div class="letter-content">
+        <div id="typewriter"></div>
+        <button id="close-letter-btn" class="hidden close-btn" onclick="closeLetter()">إزالة الرسالة واكتشاف المفاجأة ✨</button>
+    </div>
+</div>
+
+<div id="second-scene" class="hidden">
+    <div id="love-word"></div> 
+    <div id="magic-heart">❤️</div>
+</div>
+
+<div id="final-book" class="hidden">
+    <div class="book-cover">
+        <h3>I Love You Imane</h3>
+        <p>hadi hia lhadia dyali lik</p>
+    </div>
+</div>
+
+<div id="magic-portal"></div>
+
+<script>
+const sentences = [
+    "إلى مَن جعلت حياتي أجمل، كل عام وأنتِ بقلبي وأنا بقلبك.",
+    "أنتِ لستِ فقط حبيبتي، أنتِ سعادتي التي بحثت عنها طويلاً.",
+    "وجودكِ في حياتي هو الهدية الحقيقية التي أشكر عليها الله.",
+    "لقد أحييتِ روحي بوجودكِ، وكأن الحياة بدأت فقط منذ عرفتكِ.",
+    "كل ثانية معكِ تعادل عمراً من الفرح، أحبكِ أكثر مما تتخيلين.",
+    "بمناسبة ميلادكِ، أتمنى أن أكون أنا دائماً السبب في ابتسامتكِ.",
+    "أنتِ النور الذي يضيء عتمة أيامي، والقوة التي أواجه بها العالم.",
+    "كلمات الحب كلها لا تكفي لوصف ما أشعر به تجاهكِ يا أميرتي.",
+    "في يوم ميلادكِ، وُلدت سعادتي وحكايتي الجميلة التي لن تنتهي.",
+    "سأبقى أحبكِ اليوم، وغداً، وإلى الأبد.. ميلاد سعيد يا أغلى إيمان."
+];
+
+const icon = document.getElementById('letter-icon');
+const modal = document.getElementById('letter-modal');
+const display = document.getElementById('typewriter');
+const closeBtn = document.getElementById('close-letter-btn');
+const giftBox = document.getElementById('gift-box');
+
+icon.onclick = function() {
+    modal.classList.add('active');
+    startTyping();
+};
+
+function startTyping() {
+    display.innerHTML = "";
+    let sIdx = 0, cIdx = 0;
+    function type() {
+        if (sIdx < sentences.length) {
+            if (cIdx < sentences[sIdx].length) {
+                display.innerHTML += sentences[sIdx].charAt(cIdx);
+                cIdx++; setTimeout(type, 40);
+            } else {
+                display.innerHTML += "\n\n"; sIdx++; cIdx = 0; setTimeout(type, 400);
+            }
+        } else {
+            closeBtn.classList.remove('hidden');
+        }
+    }
+    type();
+}
+
+function closeLetter() {
+    modal.classList.remove('active');
+    icon.classList.add('hidden');
+    giftBox.classList.remove('hidden');
+}
+
+giftBox.onclick = function() {
+    document.getElementById('first-scene').classList.add('hidden');
+    document.getElementById('second-scene').classList.remove('hidden');
+};
+
+let count = 0;
+const loves = [
+    {t: "I Love You", c: "#00d4ff"},
+    {t: "Te Amo", c: "#39ff14"},
+    {t: "أحبك", c: "#ffd700"},
+    {t: "Je t'aime", c: "#ff00ff"},
+    {t: "KANBGHIIIK", c: "#ff0055"}
+];
+
+document.getElementById('magic-heart').onclick = function() {
+    const wordArea = document.getElementById('love-word');
+    if (count < loves.length) {
+        wordArea.innerHTML = loves[count].t;
+        wordArea.style.color = loves[count].c;
+        if (loves[count].t === "KANBGHIIIK") {
+            wordArea.classList.add('kanbghiik');
+            setTimeout(() => {
+                document.getElementById('final-book').classList.remove('hidden');
+            }, 2500);
+        }
+        count++;
+    }
+};
+
+function createMagic() {
+    const portal = document.getElementById('magic-portal');
+    setInterval(() => {
+        const item = document.createElement('div');
+        item.style.position = 'fixed';
+        item.style.left = Math.random() * 100 + 'vw';
+        item.style.bottom = '-50px';
+        item.style.fontSize = '25px';
+        item.innerHTML = ['❤️', '💖', '✨'][Math.floor(Math.random()*3)];
+        item.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-110vh) rotate(360deg)',opacity:0}], 5000);
+        portal.appendChild(item);
+        setTimeout(() => item.remove(), 5000);
+    }, 300);
+}
+setTimeout(createMagic, 5000);
+</script>
+</body>
+  </html>

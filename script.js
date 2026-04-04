@@ -19,7 +19,8 @@ const giftBox = document.getElementById('gift-box');
 
 // 1. فتح الرسالة
 icon.onclick = function() {
-    modal.classList.add('active');
+    modal.style.visibility = "visible";
+    modal.style.opacity = "1";
     startTyping();
 };
 
@@ -41,9 +42,10 @@ function startTyping() {
     type();
 }
 
-// 2. إغلاق الرسالة (الإصلاح هنا)
+// 2. إغلاق الرسالة
 function closeLetter() {
-    modal.classList.remove('active');
+    modal.style.visibility = "hidden";
+    modal.style.opacity = "0";
     icon.classList.add('hidden');
     giftBox.classList.remove('hidden');
 }
@@ -83,16 +85,18 @@ document.getElementById('magic-heart').onclick = function() {
 // أنيميشن القلوب
 function createMagic() {
     const portal = document.getElementById('magic-portal');
-    setInterval(() => {
-        const item = document.createElement('div');
-        item.style.position = 'fixed';
-        item.style.left = Math.random() * 100 + 'vw';
-        item.style.bottom = '-50px';
-        item.style.fontSize = '25px';
-        item.innerHTML = ['❤️', '💖', '✨'][Math.floor(Math.random()*3)];
-        item.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-110vh) rotate(360deg)',opacity:0}], 5000);
-        portal.appendChild(item);
-        setTimeout(() => item.remove(), 5000);
-    }, 300);
+    if(portal) {
+        setInterval(() => {
+            const item = document.createElement('div');
+            item.style.position = 'fixed';
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.bottom = '-50px';
+            item.style.fontSize = '25px';
+            item.innerHTML = ['❤️', '💖', '✨'][Math.floor(Math.random()*3)];
+            item.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-110vh) rotate(360deg)',opacity:0}], 5000);
+            portal.appendChild(item);
+            setTimeout(() => item.remove(), 5000);
+        }, 300);
+    }
 }
-setTimeout(createMagic, 5000);
+setTimeout(createMagic, 2000);

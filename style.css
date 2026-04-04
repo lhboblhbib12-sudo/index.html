@@ -47,7 +47,7 @@ body {
 #letter-icon { position: absolute; right: 30px; bottom: 30px; font-size: 50px; cursor: pointer; opacity: 0; animation: fadeIn 1s 6s forwards; transition: 0.3s; z-index: 10; }
 .hidden { display: none !important; }
 
-/* إصلاح ظهور واختفاء الرسالة */
+/* إصلاح ظهور واختفاء الرسالة مع خاصية التمرير للهاتف */
 #letter-modal { 
     position: fixed; 
     top: 0; 
@@ -73,16 +73,36 @@ body {
     background: var(--paper); 
     width: 85%; 
     max-width: 500px; 
+    max-height: 80vh; /* يمنع الرسالة من الخروج عن الشاشة */
+    overflow-y: auto; /* يضيف شريط تمرير إذا كان النص طويلاً */
     padding: 30px; 
     border-radius: 15px; 
     text-align: right; 
     direction: rtl; 
     box-shadow: 0 0 40px var(--neon-pink); 
     color: #333;
+    position: relative;
 }
 
-#typewriter { font-size: 1.1rem; min-height: 150px; white-space: pre-line; }
-.close-btn { margin-top: 20px; background: var(--neon-pink); color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; }
+#typewriter { 
+    font-size: 1.1rem; 
+    min-height: 100px; 
+    white-space: pre-line; 
+    line-height: 1.6;
+}
+
+.close-btn { 
+    margin-top: 20px; 
+    background: var(--neon-pink); 
+    color: white; 
+    border: none; 
+    padding: 15px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    width: 100%; 
+    font-weight: bold; 
+    display: block;
+}
 
 #gift-box { position: absolute; right: 30px; bottom: 30px; font-size: 70px; cursor: pointer; animation: wobble 1s infinite; z-index: 11; }
 
@@ -91,13 +111,13 @@ body {
 /* المشاهد النهائية */
 #second-scene { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #000; z-index: 2000; }
 #magic-heart { font-size: 120px; cursor: pointer; transition: 0.2s; }
-#love-word { font-size: 3.5rem; font-weight: bold; margin-bottom: 30px; text-align: center; min-height: 80px; }
+#love-word { font-size: 2.5rem; font-weight: bold; margin-bottom: 30px; text-align: center; min-height: 80px; }
 
 .kanbghiik { animation: growFull 2.5s forwards; }
 @keyframes growFull { 0% { transform: scale(1); } 100% { transform: scale(4); opacity: 0; } }
 
 #final-book { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: flex; justify-content: center; align-items: center; z-index: 3000; }
-.book-cover { background: #4a0404; padding: 50px; border: 4px solid gold; border-radius: 10px 40px 40px 10px; text-align: center; color: gold; box-shadow: 0 0 50px rgba(0,0,0,1); }
+.book-cover { background: #4a0404; padding: 40px; border: 4px solid gold; border-radius: 10px 40px 40px 10px; text-align: center; color: gold; box-shadow: 0 0 50px rgba(0,0,0,1); width: 80%; }
 
 /* أنيميشن عام */
 @keyframes fadeIn { to { opacity: 1; } }
